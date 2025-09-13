@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!-- saved from url=(0030)http://127.0.0.1:5500/web.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Finance Manager</title>
+<style>
+  /* Reset & basics */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background: #f5f7fa;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  header {
+    background-color: #4a90e2;
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 8px rgba(74, 144, 226, 0.3);
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+    letter-spacing: 1.2px;
+  }
+
+  main {
+    background: white;
+    width: 100%;
+    max-width: 900px;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 40px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    transition: border-color 0.3s ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  select:focus {
+    border-color: #4a90e2;
+    outline: none;
+  }
+
+  .full-width {
+    grid-column: 1 / -1;
+  }
+
+  button {
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    padding: 14px 0;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    grid-column: 1 / -1;
+    transition: background-color 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #357abd;
+  }
+
+  .summary {
+    margin-top: 30px;
+    background-color: #eaf3fc;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+  }
+
+  .summary h2 {
+    margin-bottom: 15px;
+    color: #4a90e2;
+  }
+
+  @media (max-width: 600px) {
+    form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Student Finance Manager</h1>
+</header>
+
+<main>
+  <form id="financeForm">
+    <div>
+      <label for="income">Monthly Income ($)</label>
+      <input type="number" id="income" name="income" min="0" placeholder="e.g. 1000" required="">
+    </div>
+
+    <div>
+      <label for="rent">Monthly Rent ($)</label>
+      <input type="number" id="rent" name="rent" min="0" placeholder="e.g. 400" required="">
+    </div>
+
+    <div>
+      <label for="food">Monthly Food Expenses ($)</label>
+      <input type="number" id="food" name="food" min="0" placeholder="e.g. 250" required="">
+    </div>
+
+    <div>
+      <label for="transport">Monthly Transport ($)</label>
+      <input type="number" id="transport" name="transport" min="0" placeholder="e.g. 100" required="">
+    </div>
+
+    <div>
+      <label for="utilities">Monthly Utilities ($)</label>
+      <input type="number" id="utilities" name="utilities" min="0" placeholder="e.g. 80" required="">
+    </div>
+
+    <div>
+      <label for="others">Other Monthly Expenses ($)</label>
+      <input type="number" id="others" name="others" min="0" placeholder="e.g. 50" required="">
+    </div>
+
+    <button type="submit">Calculate Summary</button>
+  </form>
+
+  <div class="summary" id="summary" style="display:none;">
+    <h2>Finance Summary</h2>
+    <p><strong>Total Expenses:</strong> $<span id="totalExpenses">0</span></p>
+    <p><strong>Remaining Balance:</strong> $<span id="balance">0</span></p>
+  </div>
+</main>
+
+<script>
+  const form = document.getElementById('financeForm');
+  const summary = document.getElementById('summary');
+  const totalExpensesEl = document.getElementById('totalExpenses');
+  const balanceEl = document.getElementById('balance');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const income = parseFloat(form.income.value) || 0;
+    const rent = parseFloat(form.rent.value) || 0;
+    const food = parseFloat(form.food.value) || 0;
+    const transport = parseFloat(form.transport.value) || 0;
+    const utilities = parseFloat(form.utilities.value) || 0;
+    const others = parseFloat(form.others.value) || 0;
+
+    const totalExpenses = rent + food + transport + utilities + others;
+    const balance = income - totalExpenses;
+
+    totalExpensesEl.textContent = totalExpenses.toFixed(2);
+    balanceEl.textContent = balance.toFixed(2);
+
+    summary.style.display = 'block';
+  });
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
